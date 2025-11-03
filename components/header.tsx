@@ -2,9 +2,11 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import Logo from "./logo"
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,11 +23,22 @@ export default function Header() {
       }`}
     >
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold text-white tracking-tight">
-          TECHHAILEY SOFTWARE
+        <Link href="/" className="flex items-center gap-3 group">
+          <Logo />
+          <span className="text-lg md:text-2xl font-bold text-white tracking-tight group-hover:text-[#00ffff] transition-colors duration-300">
+            TECHHAILEY SOFTWARE
+          </span>
         </Link>
 
-        <nav className="flex items-center gap-8">
+        <button className="md:hidden text-white text-2xl" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+          ☰
+        </button>
+
+        <nav
+          className={`${
+            isMobileMenuOpen ? "flex" : "hidden"
+          } md:flex flex-col md:flex-row absolute md:relative top-full md:top-auto left-0 md:left-auto right-0 md:right-auto bg-[#0a0f2c] md:bg-transparent items-start md:items-center gap-4 md:gap-8 p-4 md:p-0`}
+        >
           <Link href="#home" className="text-white/90 hover:text-[#00ffff] transition-colors duration-300 font-medium">
             Home
           </Link>

@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"] })
 export const metadata: Metadata = {
   title: "TECHHAILEY SOFTWARE - Building Intelligent Digital Solutions",
   description:
-    "Professional software development company specializing in custom software, mobile apps, web development, and SaaS solutions.",
+    "Professional software development company specializing in custom software, mobile apps, web development, and full-stack application solutions.",
   generator: "v0.app",
 }
 
